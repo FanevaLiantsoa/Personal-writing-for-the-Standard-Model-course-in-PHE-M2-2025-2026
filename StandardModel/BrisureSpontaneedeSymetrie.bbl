@@ -1,0 +1,36 @@
+
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{1}
+
+\bibitem{gnu_octave_manual}
+J.W.~Eaton, D.~Bateman, S.~Hauberg and R.~Wehbring, \emph{{GNU Octave} version
+  11.1.0 manual: a high-level interactive language for numerical com
+  putations}, 2026.
+
+\bibitem{Tong1}
+D.~Tong, ``The standard model, university of cambridge part iii mathematical
+  tripos.''
+  \url{https://davidtong.org/pdfs/teaching/standard-model/standardmodel.pdf},
+  2023.
+
+\bibitem{unknown}
+M.~Duff and K.~Stelle, \emph{Sir thomas walter bannerman kibble cbe},  11,
+  2020.
+\newblock 10.48550/arXiv.2011.13257.
+
+\bibitem{Zuber1}
+J.-B.~Zuber, ``Symétries en physique. 4p066..''
+  \url{https://www.lpthe.jussieu.fr/~zuber/Cours/M1_14/Symetries-en-physique-2014.pdf},
+  2014.
+
+\bibitem{Kibble1}
+T.W.B.~Kibble, ``Englert-brout-higgs-guralnik-hagen-kibble mechanism.''
+  \url{http://www.scholarpedia.org/article/Englert-Brout-Higgs-Guralnik-Hagen-Kibble_mechanism},
+  2009.
+
+\bibitem{Johann}
+J.~Collot, ``Édification de la théorie des interactions électrofaibles,
+  cours de physique des particules ( université de grenoble).''
+  \url{https://lpsc.in2p3.fr/wp-content/uploads/2024/10/ElectroFaible.pdf},
+  2007-2008.
+
+\end{thebibliography}\endgroup

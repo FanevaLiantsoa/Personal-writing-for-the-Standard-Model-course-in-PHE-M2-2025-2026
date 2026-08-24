@@ -1,0 +1,411 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{slashed}
+\usepackage{graphicx}
+\usepackage{jheppub}
+\title{UE: Modèle Standard\\Notes accompagnant la présentation sur la Brisure Spontanée de Symétrie}
+\author{RAZAFIMAHERY Faneva Liantsoa}
+\affiliation{Master 2 - Physique des Hautes Energies \\Université d'Antananarivo, Madagascar, Mai 2026}
+\emailAdd{razafimaheryfaneva2@gmail.com}
+\abstract{Les notes suivantes sont la transcription de la présentation que j'ai donné le 06 Mai 2026 sur le thème déja donné par le titre, c'est-à-dire le phénomène que l'on appelle Brisure Spontanée de Symétrie. Bien qu'étant présent dans d'autres domaines de la physique comme la physique de la matière condensée, l'intérêt a été porté uniquement ici sur le cas de la physique des particules. Ce phénomène prédit l'existence de bosons de masses nulles appelés bosons de Goldstone sous l'effet d'un minimum de potentiel non nul du Lagrangien et se retrouve dans le mécanisme de  Brout-Englert-Higgs-Hagen-Guralnik-Kibble comme une composante nécessaire pour tenir compte de la masse des bosons de jauge \(W\) et \(Z\) dans le lagrangien localement invariant de la théorie électrofaible. Différents exemples plus élémentaires de Brisure Spontanée de Symétrie sont donnés pour familiariser le lecteur avec le concept et laisser la place à mes camarades pour donner la formulation mathématique rigoureuse des conséquences comme le théorème de Goldstone ou encore la brisure de la symétrie électrofaible.}
+\makeatletter
+\gdef\@fpheader{}
+\makeatother
+\begin{document}
+	\maketitle
+	\flushbottom
+	
+	\section{Symétrie}
+	
+	\subsection{Introduction : la notion de symétrie}
+
+	
+	En mathématiques, une symétrie est une transformation $T$ qui laisse
+	invariant un objet donnée. En physique théorique, cette notion prend un sens
+	dynamique : un système décrit par un lagrangien $\mathcal{L}[\phi, \partial_\mu \phi]$
+	est dit symétrique sous $T$ si l'action reste inchangée,
+	
+	\begin{equation}
+		\delta S = \delta \int d^4x\; \mathcal{L} = 0.
+		\label{eq:action_invariance}
+	\end{equation}
+	
+	Les symétries constituent aujourd'hui le principe fondamental de
+	toute la physique théorique : elles contraignent la forme des interactions,
+	imposent des lois de conservation et classifient les particules élémentaires.
+	On distingue principalement quatre grandes catégories de symétries.
+	
+	
+	\subsection{Symétries continues}
+
+	
+	Une symétrie est dite continue lorsqu'elle dépend d'un ou plusieurs
+	paramètres réels variant de manière continue. Elle est naturellement décrite
+	par un groupe de Lie $G$, dont les générateurs $T_a$ satisfont les
+	relations de commutation de l'algèbre de Lie associée :
+	
+	\begin{equation}
+		[T_a,\, T_b] = i\, f_{ab}^{\;\;c}\; T_c,
+		\label{eq:lie_algebra}
+	\end{equation}
+	
+	où les $f_{ab}^{\;\;c}$ sont les constantes de structure du groupe.
+	Les rotations en trois dimensions forment le groupe $\mathrm{SO}(3)$, les
+	transformations unitaires de dimension $n$ forment $\mathrm{SU}(n)$, etc.
+	
+	Le theorème fondamental qui relie symétries continues et physique est le
+	théorème de Noether (1915) :
+	
+	\begin{quote}
+		\itshape
+		À toute symétrie globale continue d'un système physique correspond une charge
+		conservée, c'est-à-dire un courant $j^\mu$ vérifiant
+		$\partial_\mu j^\mu = 0$.
+	\end{quote}
+	
+	Ainsi, l'invariance par translation temporelle implique la conservation de
+	l'énergie, l'invariance par translation spatiale celle de
+	l'impulsion, et l'invariance par rotation celle du moment cinétique
+	
+	
+	\subsection{Symétries discrètes}
+	
+	
+	Une symétrie est dite discrète lorsqu'elle ne dépend d'aucun
+	paramètre continu et que le groupe correspondant est fini ou dénombrable.
+	Les trois symétries discrètes fondamentales de la physique des particules
+	sont :
+	
+	\begin{itemize}
+		\item la parité $\mathcal{P}$ : renversement des coordonnées
+		spatiales, $\mathbf{x} \mapsto -\mathbf{x}$;
+		\item la conjugaison de charge $\mathcal{C}$ : échange entre
+		une particule et son antiparticule;
+		\item le renversement du temps $\mathcal{T}$ :
+		$t \mapsto -t$.
+	\end{itemize}
+	
+	Le théorème $\mathcal{CPT}$, pilier de la théorie quantique des
+	champs relativiste, dit que toute théorie locale et invariante de Lorentz
+	est invariante sous la composition $\mathcal{C}\mathcal{P}\mathcal{T}$.
+	En revanche, la violation de $\mathcal{CP}$, observée expérimentalement
+	dans le secteur des kaons et des mésons $B$, constitue l'une des rares
+	asymétries discrètes du modèle standard et demeure un ingrédient
+	indispensable pour expliquer l'asymétrie matière--antimatière de
+	l'Univers.
+	
+	
+	\subsection{Symétrie globale}
+	
+	
+	On dit qu'une transformation est globale lorsque son paramètre
+	est constant sur tout l'espace-temps. L'exemple le plus élémentaire
+	est la symétrie de phase $\mathrm{U}(1)$ globale :
+	
+	\begin{equation}
+		\psi(x) \;\longmapsto\; e^{i\alpha}\,\psi(x),
+		\qquad \alpha \in \mathbb{R},
+		\label{eq:global_u1}
+	\end{equation}
+	
+	où $\alpha$ ne dépend pas du point $x^\mu$. Le lagrangien de Dirac libre
+	$\mathcal{L} = \bar{\psi}(i\slashed{\partial} - m)\psi$ est manifestement
+	invariant sous \eqref{eq:global_u1}. Par le théorème de Noether, cette
+	symétrie implique la conservation du courant électromagnétique
+	$j^\mu = \bar{\psi}\gamma^\mu\psi$, et donc la conservation de la
+		charge électrique.
+	
+
+	\subsection{Symétrie locale et principe de jauge}
+	
+	
+	Si l'on exige que le paramètre de transformation puisse varier librement
+	d'un point à l'autre de l'espace-temps, on parle de symétrie locale ou de symétrie de jauge. Pour la même phase $\mathrm{U}(1)$ :
+	
+	\begin{equation}
+		\psi(x) \;\longmapsto\; e^{i\alpha(x)}\,\psi(x),
+		\qquad \alpha = \alpha(x^\mu).
+		\label{eq:local_u1}
+	\end{equation}
+	
+	La dérivée ordinaire $\partial_\mu\psi$ n'est plus covariante sous
+	\eqref{eq:local_u1}. Pour restaurer l'invariance, il faut introduire un
+	champ de jauge $A_\mu$ et remplacer la dérivée ordinaire par la
+	dérivée covariante :
+	
+	\begin{equation}
+		\partial_\mu \;\longrightarrow\; D_\mu = \partial_\mu - ieA_\mu,
+		\label{eq:covariant_derivative}
+	\end{equation}
+	
+	le champ $A_\mu$ se transformant simultanément selon
+	$A_\mu \mapsto A_\mu + \tfrac{1}{e}\partial_\mu\alpha$.
+	Ce champ de jauge est précisement le photon, et la théorie
+	résultante est l'éléctrodynamique quantique (QED). 
+	
+	\section{Symétrie discrète et brisure spontanée}
+	\label{sec:discrete}
+	Le phénomène de brisure spontanée de symétrie apparaît dans des systèmes plus simples en mécanique classique.\\
+	Considérons le cas d'une coordonnée généralisée \(\phi(t)\) dans l'action suivante:
+	\begin{equation}
+		S= \int dt (\frac{1}{2}\dot{\phi}^{2}-V(\phi)) \qquad \text{avec} \qquad V(\phi)=\frac{m^{2}}{2}\phi^{2}+ \frac{\lambda}{4}\phi^{4}
+	\end{equation}
+	Le Lagrangien est alors:
+		\begin{equation}
+		L=  \frac{1}{2}\dot{\phi}^{2}-V(\phi) 
+		\end{equation}
+	Le partie avec \(\dot{\phi}^{2}\) est la partie cinétique et la partie \(V(\phi)\) est le terme de potentiel \\
+	Considérons la transformation notée \(\boldsymbol{T}\):
+		\begin{equation}
+			\boldsymbol{T}: \phi \mapsto -\phi
+		\end{equation}
+	Sous cette transformation, on a:
+		\begin{equation}
+			\begin{split}
+				V(\phi) &\mapsto V(-\phi)\\
+				\frac{m^{2}}{2}\phi^{2}+ \frac{\lambda}{4}\phi^{4} &\mapsto \frac{m^{2}}{2}(-\phi)^{2}+ \frac{\lambda}{4}(-\phi)^{4} = \frac{m^{2}}{2}\phi^{2}+ \frac{\lambda}{4}\phi^{4}
+			\end{split}
+		\end{equation}
+	Le terme de potentiel \(V(\phi)\) est donc invariant sous la transformation \(\boldsymbol{T}\). Il en est de même pour le terme cinétique. Le lagrangien jouit d'une symétrie \(\boldsymbol{T}\).\\
+	Etudions désormais la variation de \(V(\phi)\) selon \(\phi\):
+		\begin{equation}
+			\begin{split}
+				\frac{dV(\phi)}{d\phi}
+				&=m^{2}\phi+\lambda\phi^{3}\\
+				&=(\phi)(m^{2}+\lambda\phi^{2})
+			\end{split}
+		\end{equation}
+	Pour garder une cohérence physique et garantir l'existence d'une borne inférieure au potentiel dans le cas où \(\phi\rightarrow\infty\), on pose \(\lambda>0\).\\
+	Les extremums de \(V(\phi)\) dépendent alors uniquement du signe de \(m^{2}\).
+	\subsection{Cas 1: \boldmath\(m^{2}>0\) }
+	Nous avions:
+		\begin{equation}
+			\frac{dV(\phi)}{d\phi}
+			=(\phi)(m^{2}+\lambda\phi^{2})
+		\end{equation}
+	Les extremums sont donnés par \(\frac{dV(\phi)}{d\phi}=0\).\\
+	Donc que \((\phi)(m^{2}+\lambda\phi^{2})=0\).\\
+	\(\lambda>0\) impose que nous avons uniquement un minimum du potentiel réalisé par l'etat fondamental \(\phi_{min}=0\).\\
+	La figure suivante montre la forme de ce potentiel.
+	\begin{figure}[htpb]
+		\centering
+		\includegraphics[width=0.5 \textwidth]{Quadratic}
+		\caption{La forme du potentiel dans le cas \(m^2 >0\) (Figure générée grâce à \cite{gnu_octave_manual})}
+		\label{fig:Quadratic}
+	\end{figure}
+	
+	\subsection{Cas 2: \boldmath\(m^{2}<0\)}
+	La condition \(\frac{dV(\phi)}{d\phi}=0\) nous donne deux extremums pour \(\phi=0\) et \(\phi=\pm \sqrt{-\frac{m^{2}}{\lambda}}\).\\
+	Un calcul simple du signe de la dérivée seconde montre que les états fondamentaux donnant le minimum du potentiel \(V(\phi)\) sont \(\phi_{0}=\pm \sqrt{-\frac{m^{2}}{\lambda}}\).\\
+		Voyons maintenant l'effet de la transformation \(\boldsymbol{T}\) sur ces états:
+		\begin{equation}
+			\phi_{0}=\pm \sqrt{-\frac{m^{2}}{\lambda}} \mapsto -\phi_{0}=\mp \sqrt{-\frac{m^{2}}{\lambda}}
+		\end{equation}
+	Physiquement, un état fondamental est toujours choisi ce qui veut dire que en choisissant un état parmi les deux donnant le minimum du potentiel, par exemple en choisissant comme état fondamental effectivement réalisé \(\phi_{0}= \sqrt{-\frac{m^{2}}{\lambda}}\) et en appliquant la transformation \(\boldsymbol{T}\), le système passe à un autre état \(\phi_{0}= -\sqrt{-\frac{m^{2}}{\lambda}}\).
+	\begin{figure} [h]
+		\centering
+		\includegraphics[width=0.5\textwidth]{Z2} % for this... Don't include .png or .jpg extension
+		\caption{La forme du potentiel dans le cas \(m^2 <0\) (Source: \cite{Tong1})}
+		\label{fig:Z2}
+	\end{figure}\\
+	
+	En résumé, nous pouvons dégager deux faits dans ce que nous venons de voir:
+		\begin{itemize}
+			\item Il n'y a pas d'unique état fondamental
+			\item L'état fondamental effectivement réalisé n'est pas invariant sous la transformation \(\boldsymbol{T}\) qui laisse le lagrangien invariant
+		\end{itemize}
+	C'est ce deuxième point que nous appelons "Brisure Spontanée de Symétrie": la symétrie dont disposait le lagrangien initialement ne se retrouve pas dans l'état fondamental que le système choisit.\\
+	Cette brisure est spontanée dans le sens où elle n'est pas explicite: aucun terme supplémentaire n'a été ajouté au potentiel,  par exemple une perturbation extérieure comme un terme \(\phi_{perturbation}\) qui est visiblement non invariant sous $\boldsymbol{T}$ .
+	
+	\section{Symétrie continue globale \(U(1)\) et brisure spontanée}
+	\label{sec:continue}
+	Le groupe \(U(1)\) est le groupe:
+	\begin{equation}
+		U(1)=\{e^{i\alpha} \mid \alpha \in [0,2\pi]\}
+	\end{equation}
+	C'est donc un groupe continu paramétré par \(\alpha\).\\
+	Ce groupe est isomorphe au groupe de rotation \(SO(2)\) par l'application 	
+		\begin{equation}
+			\mathbf{iso}: e^{i\alpha} \mapsto \begin{pmatrix}
+			cos(\alpha) & -sin(\alpha)\\
+			sin(\alpha) & cos(\alpha)
+			\end{pmatrix}
+		\end{equation}
+	Un lagrangien invariant sous l'action de ce groupe jouit d'une symétrie \(U(1)\).
+	Considérons maintenant un champ scalaire complexe dont la densité lagrangienne est:
+	\begin{equation}
+		\mathcal{L}=\partial_{\mu}\phi^{*}\partial^{\mu} \phi -V(\phi) \qquad \text{avec} \qquad V(\phi)= \mu^{2}\phi^{*}\phi + h(\phi^{*}\phi)^{2}
+	\end{equation}
+	Soit la transformation \(\mathbf{R}\):
+		\begin{equation}
+			\mathbf{R}: \phi \mapsto e^{i\alpha}\phi
+		\end{equation}
+	Sous cette transformation, la densité lagrangienne devient:
+		\begin{equation}
+			\begin{split}
+				\mathcal{L} 
+				&\mapsto \partial_{\mu}(e^{-i\alpha}\phi^{*})\partial^{\mu}(e^{i\alpha}\phi)-\mu^{2}(e^{-i\alpha}\phi^{*})(e^{i\alpha}\phi) - h(e^{-i\alpha}\phi^{*}e^{i\alpha}\phi)^{2}\\
+				&\mapsto 
+				\partial_{\mu}\phi^{*}\partial^{\mu} \phi - \mu^{2}\phi^{*}\phi  -h(\phi^{*}\phi)^{2}= \mathcal{L} 
+			\end{split}
+		\end{equation}
+	La densité lagrangienne est donc invariante sous la transformation globale
+	\(\mathbf{R}\). Elle jouit d'une symétrie sous l'action du groupe \(U(1)\).\\
+	Procédons maintenant de la même manière que précedemment en faisant une étude de la variation du potentiel \(V(\phi)\) en fonction du champ \(\phi\).\\
+ 	Posons \(\phi^{*}\phi=\mid \phi \mid^{2} \). On peut alors écrire le potentiel en fonction de \(\mid \phi \mid\) :
+ 		\begin{equation}
+ 			V(\mid \phi \mid)=\mu^{2}\mid \phi \mid^{2} + h(\mid \phi \mid)^{4}
+ 		\end{equation}
+ 	On obtient ainsi:
+ 		\begin{equation}
+ 			\begin{split}
+ 				\frac{dV(\mid \phi \mid)}{d\mid \phi \mid}
+ 				&=2\mu^{2}\mid \phi \mid+4h\mid \phi \mid^{3}\\
+ 				&=(\mid \phi \mid)(2\mu^{2}+4h\mid \phi \mid^{2})
+ 			\end{split}
+ 		\end{equation}
+ 	Les extremums se trouvent en posant \(\frac{dV(\mid \phi \mid)}{d\mid \phi \mid}=0\).
+ 	En posant \(h>0\), les extremums du potentiel \(V(\mid \phi \mid)\) dépendent alors du signe de \(\mu^{2}\)
+ 	
+ 	\subsection{Cas 1: \boldmath\(\mu^{2}>0\)}
+ 	On voit que le minimum de potentiel correspond aux états de module
+ 	\(\mid \phi \mid=0\). Cet état est unique et correspond au cas \(\phi=0\).
+ 	La forme de ce potentiel est donnée par la figure suivante
+ 	
+ 	\subsection{Cas 2: \boldmath\(\mu^{2}<0\)}
+ 	\subsubsection{Recherche du minimum de potentiel}
+ 	Les minimums correspondent aux états de module:
+ 		\begin{equation}
+ 			\mid \phi \mid_{0}=\sqrt{-\frac{\mu^{2}}{2h}}
+ 		\end{equation} 
+ 	C'est-à-dire aux états:
+ 		\begin{equation}
+ 			\phi_{0}=\mid \phi \mid_{0} e^{i\theta} \qquad \text{avec}\qquad \theta \in [0,2\pi]
+ 		\end{equation} 
+ 	
+    \begin{figure}[htbp]
+ 		\centering
+ 		\includegraphics[width=0.75\textwidth]{MexicanHatPotential} % Don't include .png or .jpg extension
+ 		\caption{Le potentiel si \(\mu^2 < 0\) : en forme de chapeau mexicain (Source: \cite{unknown})}
+ 		\label{fig:MexicanHatPotential}
+ 	\end{figure}
+ 	
+ 	Il y a un nombre infini d'états fondamentaux formant un cercle de minimum illustré dans la figure \ref{fig:MexicanHatPotential} en bas.\\
+ 	Comme dit auparavant, la nature choisit un état fondamental parmi tous les états satisfaisant le minimum du potentiel, celà revient à fixer la phase \(\theta\) précédente.\\
+ 	Choisissons le cas le plus simple en fixant \(\theta=0\).\\
+ 	L'état fondamental est alors purement réel:
+ 		\begin{equation}
+ 			\phi_{0}=\sqrt{-\frac{\mu^{2}}{2h}}
+ 		\end{equation}
+	Effectuons maintenant une transformation \(\mathbf{R}\) de cet état :
+		\begin{equation}
+			\phi_{0}=\sqrt{-\frac{\mu^{2}}{2h}} \mapsto e^{i\alpha}\phi_{0}= e^{i\alpha}\sqrt{-\frac{\mu^{2}}{2h}} 
+		\end{equation}
+	Ce nouvel état diffère de l'état fondamental précédent.
+	En effet, cette transformation correspond à un changement de phase dans le cercle du minimum de potentiel de la figure \ref{fig:MexicanHatPotential}.\\
+	Nous pouvons encore une fois dégager deux faits dans ce que nous avons vu dans le cas d'une transformation globale continue:
+		\begin{itemize}
+			\item Il n'y a pas d'unique état fondamental: il en existe une infinité
+			\item En fixant la phase, l'état fondamental effectivement réalisé n'est pas invariant sous la transformation \(\mathbf{R}\) qui laisse la densité lagrangienne invariante
+		\end{itemize}
+	C'est une brisure spontanée de la symétrie globale continue \(U(1)\).
+	
+	\subsubsection{Etude des fluctuations autour de l'état fondamental}
+	Nous pouvons réecrire le champ \(\phi(x)\) comme une perturbation ou fluctuation autour du minimum grâce à l'introduction de deux nouveaux champs : \(\phi_{1}\) réél et \(\phi_{2}\) imaginaire.\\
+	Nous avons ainsi:
+	\[\phi(x)=\phi_0 + \phi_1(x)+i\phi_2(x)\]
+
+	La densité lagrangienne devient alors:
+	\begin{equation}
+		\begin{split}
+			\mathcal{L}=
+			&\partial_{\mu}(\phi_0 + \phi_1(x)-i\phi_2(x))\partial^{\mu}(\phi_0 + \phi_1(x)+i\phi_2(x)) -  \mu^2(\phi_0 + \phi_1(x)-i\phi_2(x))(\phi_0 + \phi_1(x)+i\phi_2(x)) \\
+			&- h [(\phi_0 + \phi_1(x)-i\phi_2(x))(\phi_0 + \phi_1(x)+i\phi_2(x))]^2\\
+			=
+			&\partial_{\mu}\phi_1\partial^{\mu}\phi_1 + \partial_{\mu}\phi_2\partial^{\mu}\phi_2 - \mu^2 (\phi_{0}^2 + \phi_{1}^2 + 2 \phi_{0} \phi_{1} + \phi_{2}^2) - h ( \phi_{0}^4 + 6\phi_{0}^2 \phi_{1}^2 +2\phi_{0}^2 \phi_{2}^2 + 4 \phi_0 \phi_1 \phi_2^2 + 2 \phi_1^2 \phi_2^2\\
+			&+ 4 \phi_0^3 \phi_1 + 4 \phi_0 \phi_1^3 + \phi_1^4 + \phi_2^4)
+		\end{split}
+	\end{equation}
+	
+	Rappelons que: \[\phi_{0}=\sqrt{-\frac{\mu^{2}}{2h}}\]
+	Ainsi, on a:
+	\begin{equation}
+		\begin{split}
+			h \times 6\phi_{0}^2 \phi_{1}^2 
+			&= - 3 \mu^2 \phi_1^2 \\
+			h \times 2\phi_{0}^2 \phi_{2}^2
+			&= - \mu^2 \phi_2^2 \\
+		\end{split}
+	\end{equation}
+	 Ce qui nous donne alors la densité lagrangienne suivante:
+	 La densité lagrangienne devient alors:
+	 \begin{equation}
+	 	\begin{split}
+	 		\mathcal{L}=
+	 		& \partial_{\mu}\phi_1\partial^{\mu}\phi_1 + \partial_{\mu}\phi_2\partial^{\mu}\phi_2  - \mu^2(\phi_0^2+2 \phi_{0} \phi_{1}) + 2\mu^2\phi_1^2 -h (\phi_0^4 +4 \phi_0 \phi_1 \phi_2^2 + 2 \phi_1^2 \phi_2^2\\
+	 		&+ 4 \phi_0^3 \phi_1 + 4 \phi_0 \phi_1^3 + \phi_1^4 + \phi_2^4)
+	 	\end{split}
+ 	\end{equation}
+	Nous voyons ainsi que le champ \(\phi_1\) possède un terme de masse, ce qui n'est pas le cas du champ \(\phi_2\).\\
+	Ce fait n'est pas dû au hasard mais est la conséquence de la brisure spontanée de la symétrie continue que nous avons vu précedemment et s'énonce comme un théorème mathématique et physique : "Le théorème de Goldstone" qui dit simplement que pour chaque générateur de symétrie continue brisé spontanément, un boson sans masse apparaît: le boson de Goldstone.\\
+	L'importance du boson de Goldstone se révèle dans le cadre de la théorie de jauge de l'interaction électrofaible dont nous allons discuter un tout petit peu dans la troisième et dernière partie(Car celà concerne le mécanisme de Higgs et cet travail a été assigné à un autre étudiant).
+	
+	\subsection{La valeur moyenne dans le vide et la définition quantique de la brisure}
+	
+	Dans notre traitement classique, le choix de l'état fondamental $\phi_0$ consiste 
+	simplement à identifier le minimum du potentiel $V(\phi)$. En théorie quantique des 
+	champs, cette notion prend un sens plus précis et plus profond.
+	
+	L'analogue quantique de $\phi_0$ est la valeur moyenne dans le vide 
+	(en anglais \textit{vacuum expectation value}, abrégé VEV), définie par:
+	\begin{equation}
+		\langle 0 | \phi | 0 \rangle = \phi_0
+	\end{equation}
+	où $|0\rangle$ désigne l'état fondamental quantique de la théorie, appelé le vide.
+	
+	Cette équation est la définition habituelle de la brisure spontanée de 
+	symétrie en théorie quantique des champs. Elle exprime le fait que même l'état 
+	de plus basse énergie (le vide) n'est pas invariant sous la transformation 
+	de symétrie du lagrangien.
+	
+	On peut distinguer deux situations:
+	\begin{itemize}
+		\item Si $\langle 0 | \phi | 0 \rangle = 0$ : le vide est invariant sous la symétrie, 
+		la symétrie est réalisée dans le spectre des particules.
+		\item Si $\langle 0 | \phi | 0 \rangle = \phi_0 \neq 0$ : le vide n'est pas invariant, 
+		la symétrie est spontanément brisée (réalisation de Nambu-Goldstone)
+	\end{itemize}
+	
+	Dans notre cas, lorsque $\mu^2 < 0$, on a:
+	\begin{equation}
+		\langle 0 | \phi | 0 \rangle = \phi_0 = \sqrt{-\frac{\mu^2}{2h}} \neq 0
+	\end{equation}
+	C'est cette valeur moyenne non nulle dans le vide qui est le signal caractéristique 
+	de la brisure spontanée de symétrie, et c'est elle qui joue le rôle du paramètre 
+	d'ordre du phénomène, analogue à l'aimantation spontanée en physique de la 
+	matière condensée.
+	
+	\section{Vers la brisure spontanée de la symétrie de jauge électrofaible}
+	
+	Faisons un petit rappel historique pour avoir tout le contexte.\\
+	Pour ce qui suit, la symétrie à laquelle obéit le lagrangien est une symétrie locale aussi appelée symétrie de jauge.\\
+	Au début des années 1960, les physiciens font face à un dilemme. Les théories de jauge (comme l'électrodynamique quantique) fonctionnent bien, mais elles imposent strictement que les particules médiatrices des forces (les bosons de jauge) qui sont introduites pour avoir une invariance du lagrangien sous une transformation locale soient de masse nulle. Pourtant, la force nucléaire faible n'agit que sur des distances subatomiques extrêmement courtes, ce qui implique théoriquement que ses bosons vecteurs doivent être massifs.\\
+	En 1964, trois groupes indépendants de théoriciens publient des articles proposant une solution à ce paradoxe, démontrant comment des bosons de jauge peuvent acquérir une masse via une brisure spontanée de symétrie :Robert Brout et François Englert (août 1964), Peter Higgs (octobre 1964), Gerald Guralnik, Carl Hagen et Tom Kibble (novembre 1964). Ce cadre théorique sera baptisé le mécanisme de Brout-Englert-Higgs (ou plus simplement mécanisme de Higgs). En 1967, Steven Weinberg et Abdus Salam intègrent ce mécanisme à la théorie électrofaible de Sheldon Glashow, prédisant explicitement que les médiateurs de l'interaction faible, les bosons $W^+$, $W^-$ et $Z^0$ sont extrêmement lourds.
+	
+	Pendant près de vingt ans, la masse des bosons $W$ et $Z$ reste une pure prédiction théorique. Comme les calculs prévoient des particules très lourdes, les accélérateurs de l'époque n'ont tout simplement pas l'énergie nécessaire pour les produire. La donne change avec la transformation du Supersynchrotron à protons (SPS) du CERN en un collisionneur proton-antiproton. En janvier 1983, les collaborations UA1 et UA2 du CERN annoncent la première observation expérimentale directe du boson $W$ et en mai 1983, les mêmes équipes découvrent le boson $Z$.\\
+	Les masses mesurées correspondent alors parfaitement aux prédictions de la théorie électrofaible basées sur le mécanisme de Higgs. Carlo Rubbia et Simon van der Meer recevront d'ailleurs le prix Nobel de physique dès 1984 pour cette découverte .\\
+	Cela montre que théories et expériences se complètent pour nous donner une vision plus claire de la nature physique de notre monde.\\
+	\vspace{3cm}
+	La figure suivante montre le lagrangien complet de la théorie de jauge électrofaible:
+	\begin{figure}[h]
+		\centering
+		\includegraphics[ width=1\textwidth]{LagrangienEWcomplet} % Don't include .png or .jpg extension
+		\caption{Le lagrangien complet de la théorie électrofaible (Source: \cite{Johann})}
+		\label{fig:EWLagrangian}
+	\end{figure}
+	\par\vspace{\fill}\par\null
+	\nocite{*}
+	\bibliographystyle{JHEP}
+    \bibliography{SSBBiblio}
+\end{document}
+		

@@ -1,0 +1,179 @@
+\documentclass[11pt, a4paper]{article}
+%\usepackage[top=1cm, bottom=1.5cm, left=1cm, right=1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{jheppub}
+\title{UE: Modèle Standard\\Notes accompagnant la présentation sur la Brisure Spontanée de Symétrie}
+\author{RAZAFIMAHERY Faneva Liantsoa}
+\affiliation{Master 2 - Physique des Hautes Energies \\Université d'Antananarivo, Madagascar, Mai 2026}
+\emailAdd{razafimaheryfaneva2@gmail.com}
+\abstract{Les notes suivantes sont la transcription de la présentation que j'ai donné le 06 Mai 2026 sur le thème déja donné par le titre, c'est-à-dire le phénomène que l'on appelle Brisure Spontanée de Symétrie. Bien qu'étant présent dans d'autres domaines de la physique comme la physique de la matière condensée, l'intérêt a été porté uniquement ici sur le cas de la physique des particules. Ce phénomène prédit l'existence de bosons de masses nulles sous l'effet d'un minimum de potentiel non nul du Lagrangien et se retrouve dans le mécanisme de  Brout-Englert-Higgs-Hagen-Guralnik-Kibble comme une composante nécessaire pour tenir compte de la masse des bosons de jauge \(W\) et \(Z\) dans le lagrangien localement invariant de la théorie électrofaible. Différents exemples plus élémentaires de Brisure Spontanée de Symétrie sont donnés pour familiariser le lecteur avec le concept et laisser la place à mes camarades pour donner la formulation mathématique rigoureuse des conséquences comme le théorème de Goldstone ou encore la brisure de la symétrie électrofaible.}
+\makeatletter
+\gdef\@fpheader{}
+\makeatother
+\begin{document}
+	\maketitle
+	\flushbottom
+	
+	\section{Symétrie}
+	\label{sec:intro}
+	La notion de symétrie est reliée à celle d'invariance. BLABLA+SARY
+	\section{Symétrie discrète et brisure spontanée}
+	\label{sec:discrete}
+	Le phénomène de brisure spontanée de symétrie apparaît dans des systèmes plus simples en mécanique classique.\\
+	Considérons le cas d'une coordonnée généralisée \(\phi(t)\) dans l'action suivante:
+	\begin{equation}
+		S= \int dt (\frac{1}{2}\dot{\phi}^{2}-V(\phi)) \qquad \text{avec} \qquad V(\phi)=\frac{m^{2}}{2}\phi^{2}+ \frac{\lambda}{4}\phi^{4}
+	\end{equation}
+	Le Lagrangien est alors:
+		\begin{equation}
+		L=  \frac{1}{2}\dot{\phi}^{2}-V(\phi) 
+		\end{equation}
+	Le partie avec \(\dot{\phi}^{2}\) est la partie cinétique et la partie \(V(\phi)\) est le terme de potentiel \\
+	Considérons la transformation notée \(\boldsymbol{T}\):
+		\begin{equation}
+			\boldsymbol{T}: \phi \mapsto -\phi
+		\end{equation}
+	Sous cette transformation, on a:
+		\begin{equation}
+			\begin{split}
+				V(\phi) &\mapsto V(-\phi)\\
+				\frac{m^{2}}{2}\phi^{2}+ \frac{\lambda}{4}\phi^{4} &\mapsto \frac{m^{2}}{2}(-\phi)^{2}+ \frac{\lambda}{4}(-\phi)^{4} = \frac{m^{2}}{2}\phi^{2}+ \frac{\lambda}{4}\phi^{4}
+			\end{split}
+		\end{equation}
+	Le terme de potentiel \(V(\phi)\) est donc invariant sous la transformation \(\boldsymbol{T}\). Il en est de même pour le terme cinétique. Le lagrangien jouit d'une symétrie \(\boldsymbol{T}\).\\
+	Etudions désormais la variation de \(V(\phi)\) selon \(\phi\):
+		\begin{equation}
+			\begin{split}
+				\frac{dV(\phi)}{d\phi}
+				&=m^{2}\phi+\lambda\phi^{3}\\
+				&=(\phi)(m^{2}+\lambda\phi^{2})
+			\end{split}
+		\end{equation}
+	Pour garder une cohérence physique et garantir l'existence d'une borne inférieure au potentiel dans le cas où \(\phi\rightarrow\infty\), on pose \(\lambda>0\).\\
+	Les extremums de \(V(\phi)\) dépendent alors uniquement du signe de \(m^{2}\).
+	\subsection{Cas 1: \boldmath\(m^{2}>0\) }
+	Nous avions:
+		\begin{equation}
+			\frac{dV(\phi)}{d\phi}
+			=(\phi)(m^{2}+\lambda\phi^{2})
+		\end{equation}
+	Les extremums sont donnés par \(\frac{dV(\phi)}{d\phi}=0\).\\
+	Donc que \((\phi)(m^{2}+\lambda\phi^{2})=0\).\\
+	\(\lambda>0\) impose que nous avons uniquement un minimum du potentiel réalisé par l'etat fondamental \(\phi_{min}=0\).\\
+	La figure suivante montre la forme de ce potentiel.
+	
+	\subsection{Cas 2: \boldmath\(m^{2}<0\)}
+	La condition \(\frac{dV(\phi)}{d\phi}=0\) nous donne deux extremums pour \(\phi=0\) et \(\phi=\pm \sqrt{-\frac{m^{2}}{\lambda}}\).\\
+	Un calcul simple du signe de la dérivée seconde montre que les états fondamentaux donnant le minimum du potentiel \(V(\phi)\) sont \(\phi_{0}=\pm \sqrt{-\frac{m^{2}}{\lambda}}\).\\
+		Voyons maintenant l'effet de la transformation \(\boldsymbol{T}\) sur ces états:
+		\begin{equation}
+			\phi_{0}=\pm \sqrt{-\frac{m^{2}}{\lambda}} \mapsto -\phi_{0}=\mp \sqrt{-\frac{m^{2}}{\lambda}}
+		\end{equation}
+	Physiquement, un état fondamental est toujours choisi ce qui veut dire que en choisissant un état parmi les deux donnant le minimum du potentiel, par exemple en choisissant comme état fondamental effectivement réalisé \(\phi_{0}= \sqrt{-\frac{m^{2}}{\lambda}}\) et en appliquant la transformation \(\boldsymbol{T}\), le système passe à un autre état \(\phi_{0}= -\sqrt{-\frac{m^{2}}{\lambda}}\).\\
+	En résumé, nous pouvons dégager deux faits dans ce que nous venons de voir:
+		\begin{itemize}
+			\item Il n'y a pas d'unique état fondamental
+			\item L'état fondamental effectivement réalisé n'est pas invariant sous la transformation \(\boldsymbol{T}\) qui laisse le lagrangien invariant
+		\end{itemize}
+	C'est ce deuxième point que nous appelons "Brisure Spontanée de Symétrie": la symétrie dont disposait le lagrangien initialement ne se retrouve pas dans l'état fondamental que le système choisit et ce sans l'action d'une force ou perturbation extérieure comme un champ magnétique par exemple.
+	
+	\section{Symétrie continue globale \(U(1)\) et brisure spontanée}
+	\label{sec:continue}
+	Le groupe \(U(1)\) est le groupe:
+	\begin{equation}
+		U(1)=\{e^{i\alpha} \mid \alpha \in [0,2\pi]\}
+	\end{equation}
+	C'est donc un groupe continu paramétré par \(\alpha\).\\
+	Ce groupe est isomorphe au groupe de rotation \(SO(2)\) par l'application 	
+		\begin{equation}
+			\mathbf{iso}: e^{i\alpha} \mapsto \begin{pmatrix}
+			cos(\alpha) & -sin(\alpha)\\
+			sin(\alpha) & cos(\alpha)
+			\end{pmatrix}
+		\end{equation}
+	Un lagrangien invariant sous l'action de ce groupe jouit d'une symétrie \(U(1)\).
+	Considérons maintenant un champ scalaire complexe dont la densité lagrangienne est:
+	\begin{equation}
+		\mathcal{L}=\partial_{\mu}\phi^{*}\partial^{\mu} \phi -V(\phi) \qquad \text{avec} \qquad V(\phi)= \mu^{2}\phi^{*}\phi + h(\phi^{*}\phi)^{2}
+	\end{equation}
+	Soit la transformation \(\mathbf{R}\):
+		\begin{equation}
+			\mathbf{R}: \phi \mapsto e^{i\alpha}\phi
+		\end{equation}
+	Sous cette transformation, la densité lagrangienne devient:
+		\begin{equation}
+			\begin{split}
+				\mathcal{L} 
+				&\mapsto \partial_{\mu}(e^{-i\alpha}\phi^{*})\partial^{\mu}(e^{i\alpha}\phi)-\mu^{2}(e^{-i\alpha}\phi^{*})(e^{i\alpha}\phi) - h(e^{-i\alpha}\phi^{*}e^{i\alpha}\phi)^{2}\\
+				&\mapsto 
+				\partial_{\mu}\phi^{*}\partial^{\mu} \phi - \mu^{2}\phi^{*}\phi  h(\phi^{*}\phi)^{2}= \mathcal{L} 
+			\end{split}
+		\end{equation}
+	La densité lagrangienne est donc invariante sous la transformation globale
+	\(\mathbf{R}\). Elle jouit d'une symétrie sous l'action du groupe \(U(1)\).\\
+	Procédons maintenant de la même manière que précedemment en faisant une étude de la variation du potentiel \(V(\phi)\) en fonction du champ \(\phi\).\\
+ 	Posons \(\phi^{*}\phi=\mid \phi \mid^{2} \). On peut alors écrire le potentiel en fonction de \(\mid \phi \mid\) :
+ 		\begin{equation}
+ 			V(\mid \phi \mid)=\mu^{2}\mid \phi \mid^{2} + h(\mid \phi \mid)^{4}
+ 		\end{equation}
+ 	On obtient ainsi:
+ 		\begin{equation}
+ 			\begin{split}
+ 				\frac{dV(\mid \phi \mid)}{d\mid \phi \mid}
+ 				&=2\mu^{2}\mid \phi \mid+4h\mid \phi \mid^{3}\\
+ 				&=(\mid \phi \mid)(2\mu^{2}+4h\mid \phi \mid^{2})
+ 			\end{split}
+ 		\end{equation}
+ 	Les extremums se trouvent en posant \(\frac{dV(\mid \phi \mid)}{d\mid \phi \mid}=0\).
+ 	En posant \(h>0\), les extremums du potentiel \(V(\mid \phi \mid)\) dépendent alors du signe de \(\mu^{2}\)
+ 	
+ 	\subsection{Cas 1: \boldmath\(\mu^{2}>0\)}
+ 	On voit que le minimum de potentiel correspond aux états de module
+ 	\(\mid \phi \mid=0\). Cet état est unique et correspond au cas \(\phi=0\).
+ 	La forme de ce potentiel est donnée par la figure suivante
+ 	
+ 	\subsection{Cas 2: \boldmath\(\mu^{2}<0\)}
+ 	\subsubsection{Recherche du minimum de potentiel}
+ 	Les minimums correspondent aux états de module:
+ 		\begin{equation}
+ 			\mid \phi \mid_{0}=\sqrt{-\frac{\mu^{2}}{2h}}
+ 		\end{equation} 
+ 	C'est-à-dire aux états:
+ 		\begin{equation}
+ 			\phi_{0}=\mid \phi \mid_{0} e^{i\theta} \qquad \text{avec}\qquad \theta \in [0,2\pi]
+ 		\end{equation} 
+ 	Il y a un nombre infini d'états fondamentaux
+ 	La forme de ce potentiel est donnée par la figure suivante
+ 	
+ 	
+ 	Comme dit auparavant, la nature choisit un état fondamental parmi tous les états satisfaisant le minimum du potentiel, celà revient à fixer la phase \(theta\) précédente.\\
+ 	Choisissons le cas le plus simple en fixant \(\theta=0\).\\
+ 	L'état fondamental est alors purement réel:
+ 		\begin{equation}
+ 			\phi_{0}=\sqrt{-\frac{\mu^{2}}{2h}}
+ 		\end{equation}
+	Effectuons maintenant une transformation \(\mathbf{R}\) de cet état :
+		\begin{equation}
+			\phi_{0}=\sqrt{-\frac{\mu^{2}}{2h}} \mapsto e^{i\alpha}\phi_{0}= e^{i\alpha}\sqrt{-\frac{\mu^{2}}{2h}} 
+		\end{equation}
+	Ce nouvel état diffère de l'état fondamental précédent.
+	Voici une figure qui montre ce ""SHIFT""
+	
+	Nous pouvons encore une fois dégager deux faits dans ce que nous avons vu dans le cas d'une transformation globale continue:
+		\begin{itemize}
+			\item Il n'y a pas d'unique état fondamental: il en existe une infinité
+			\item En fixant la phase, l'état fondamental effectivement réalisé n'est pas invariant sous la transformation \(\mathbf{R}\) qui laisse la densité lagrangienne invariante
+		\end{itemize}
+	C'est une brisure spontanée de la symétrie globale continue \(U(1)\).
+	
+	\subsubsection{Etude des fluctuations autour de l'état fondamental}
+	
+	
+	
+	
+	
+	
+	
+\end{document}
+		

@@ -1,0 +1,52 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: BrisureSpontaneedeSymetrie.aux
+Reallocating 'name_of_file' (item size: 1) to 5 items.
+The style file: JHEP.bst
+Reallocating 'name_of_file' (item size: 1) to 10 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Database file #1: SSBBiblio.bib
+Warning--entry type for "unknown" isn't style-file defined
+--line 41 of file SSBBiblio.bib
+You've used 6 entries,
+            2316 wiz_defined-function locations,
+            580 strings with 4779 characters,
+and the built_in function-call counts, 1382 in all, are:
+= -- 129
+> -- 48
+< -- 0
++ -- 16
+- -- 10
+* -- 101
+:= -- 172
+add.period$ -- 7
+call.type$ -- 6
+change.case$ -- 5
+chr.to.int$ -- 0
+cite$ -- 6
+duplicate$ -- 104
+empty$ -- 170
+format.name$ -- 30
+if$ -- 336
+int.to.chr$ -- 0
+int.to.str$ -- 6
+missing$ -- 0
+newline$ -- 23
+num.names$ -- 6
+pop$ -- 43
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 24
+stack$ -- 0
+substring$ -- 64
+swap$ -- 2
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 16
+width$ -- 7
+write$ -- 50
+(There was 1 warning)
