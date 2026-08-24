@@ -1,1 +1,1 @@
-# Personal-writing-for-the-Standard-Model-course-in-PHE-M2-2025-2026
+This is a short introduction to Spontaneous Symmetry Breaking that served to give a percentage of my final grade in the Standard Model course of the Master 2 in High Energy Physics at the University of Antananarivo during the  2025-2026 year.
